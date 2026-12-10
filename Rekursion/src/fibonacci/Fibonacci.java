@@ -1,38 +1,36 @@
 package fibonacci;
-/* Fibonacci.java
-   Programm zum Testen der rekursiven und der iterativen Funktion
-   zum Berechnen der Fibonacci-Zahlen.
-   AUFGABE: Implementieren Sie die Methoden fiboRekursiv() und fiboIterativ()
-   HINWEIS: siehe Informationsblatt "Fibonacci-Zahlen oder das Kaninchenproblem"
-   Autor:
-   Version: 1.0
-   Datum:
-*/
-public class Fibonacci{
-   // Konstruktor
-   Fibonacci(){
-   }
-   
-  /**
-    * Rekursive Berechnung der Fibonacci-Zahl an n-te Stelle
-    * @param n 
-    * @return die n-te Fibonacci-Zahl
-   */
-  long fiboRekursiv(int n){
-      //vorl�ufig:
-      return 0;
-  }//fiboRekursiv
-
-  /**
-   * Iterative Berechnung der Fibonacci-Zahl an n-te Stelle
-   * @param n 
-   * @return die n-te Fibonacci-Zahl
-  */
-  long fiboIterativ(int n){
-    //vorl�ufig:
-      return 0;
-  }//fiboIterativ
-
-}// Fibonnaci
 
 
+import java.util.Scanner;
+
+public class Fibonacci {
+
+    // Rekursive Methode
+    public static int fibonacci(int n) {
+
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Gib einen Monat ein: ");
+        int n = scanner.nextInt();
+
+        if (n < 0) {
+            System.out.println("Bitte gib einen gültigen Monat ein!");
+        } else {
+            int ergebnis = fibonacci(n);
+
+            System.out.println("Nach " + n + " Monaten gibt es "
+                    + ergebnis + " erwachsene Kaninchenpaare.");
+        }
+
+        scanner.close();
+    }
+}
